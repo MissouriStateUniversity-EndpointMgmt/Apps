@@ -86,16 +86,6 @@ function Get-PrinterData {
 			$PrinterDetails.PrinterComment = "HP LaserJet 4100"
 			$PrinterDetails.PrinterLocation = "SCNC 272B"
 		}
-		"MTH-YELLOW" {
-			$PrinterDetails.PortName = "mth-yellow"
-			$PrinterDetails.PrinterComment = "HP Color LaserJet M402dn"
-			$PrinterDetails.PrinterLocation = "NONE"
-		}
-		"MTH-RED" {
-			$PrinterDetails.PortName = "mth-red"
-			$PrinterDetails.PrinterComment = "HP LaserJet 400 M401dne"
-			$PrinterDetails.PrinterLocation = "NONE"
-		}
 		"MTH-ORANGE" {
 			$PrinterDetails.PortName = "mth-orange"
 			$PrinterDetails.PrinterComment = "HP Color LaserJet M402dne"
@@ -104,16 +94,6 @@ function Get-PrinterData {
 		"SEES-GREEN" {
 			$PrinterDetails.PortName = "sees-green"
 			$PrinterDetails.PrinterComment = "HP Color LaserJet M750"
-			$PrinterDetails.PrinterLocation = "SCNC 300B"
-		}
-		"SEES-YELLOW" {
-			$PrinterDetails.PortName = "sees-yellow"
-			$PrinterDetails.PrinterComment = "HP Color LaserJet CP4005"
-			$PrinterDetails.PrinterLocation = "SCNC 300B"
-		}
-		"SEES-RED" {
-			$PrinterDetails.PortName = "sees-red"
-			$PrinterDetails.PrinterComment = "HP Color LaserJet CP4005"
 			$PrinterDetails.PrinterLocation = "SCNC 300B"
 		}
 		"SEES-INDIGO" {
@@ -153,7 +133,12 @@ function Get-PrinterData {
 			$PrinterDetails.PrinterComment = "Brother HL-L8360CDW"
 			$PrinterDetails.PrinterLocation = "CHEK M03"
 		}
-  
+		"CHM-GRADPAD" {
+			$PrinterDetails.PortName = "chm-gradpad"
+			$PrinterDetails.PrinterComment = "Brother HL-L6210DW"
+			$PrinterDetails.PrinterLocation = "SCNC 400B"
+		}
+
  		# XEROX
 		"CRPM-GREEN" {
 			$PrinterDetails.PortName = "crpm-green"
@@ -205,6 +190,11 @@ function Get-PrinterData {
 			$PrinterDetails.PortName = "tx-4200ipa7c3f2"
 			$PrinterDetails.PrinterComment = "Canon imagePROGRAF TX-4200"
 			$PrinterDetails.PrinterLocation = "SCNC 310E"
+		}
+		"CHM-RED" {
+			$PrinterDetails.PortName = "chm-red"
+			$PrinterDetails.PrinterComment = "Canon imageCLASS LBP674Cdw II"
+			$PrinterDetails.PrinterLocation = "SCNC 410C"
 		}
   
   	}
