@@ -7,7 +7,7 @@ try {
         ## Release Information
         $FileNamePattern = "aspnetcore-runtime-win-x64.exe"
         $ReleasesURL = "https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json"
-        $DownloadURI = ((Invoke-RestMethod -Method GET -Uri $ReleasesURL).releases[0].windowsdesktop.files | Where-Object name -eq $FileNamePattern).url
+        $DownloadURI = ((Invoke-RestMethod -Method GET -Uri $ReleasesURL).releases[0].'aspnetcore-runtime'.files | Where-Object name -eq $FileNamePattern).url
         Write-Output $DownloadURI
 
 
