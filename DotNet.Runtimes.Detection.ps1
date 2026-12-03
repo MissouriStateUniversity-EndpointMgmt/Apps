@@ -1,6 +1,6 @@
 # Get latest release version number
-$ReleasesURL = "https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json"
-$AppVersion = (Invoke-RestMethod -Method GET -Uri $ReleasesURL) | Select-Object -ExpandProperty latest-runtime
+$ReleasesURL = "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json"
+$AppVersion  = ((Invoke-RestMethod -Method GET -Uri $ReleasesURL).'releases-index' | Where-Object channel-version -eq $ChannelVersion).'latest-release'
 
 $InstalledVersion = Get-Package -Name $AppName -ProviderName "Programs" -ErrorAction SilentlyContinue | Select -ExpandProperty Version
 if ($InstalledVersion)
