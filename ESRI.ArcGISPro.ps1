@@ -1,6 +1,6 @@
 Write-Output 'File Version 1.05'
 
-$ReleasesURL = "https://downloads.arcgis.com/dms/rest/download/secured/ArcGISPro_36_197382.exe?f=json&folder=software/arcgispro/EXEs/3.6"
+$ReleasesURL = "https://downloads.arcgis.com/dms/rest/download/secured/ArcGISPro_38_202506.exe?f=json&folder=software/arcgispro/EXEs/3.8"
 
 function RemoveApp {
     ## Uninstall Info
