@@ -1,5 +1,7 @@
 Write-Output 'File Version 1.05'
 
+# Finish logic for Update download, detection, and install.
+
 # Go to https://missouristate.maps.arcgis.com/home/user.html#settings to find the name of the download files (ArcGISPro_38_202506.exe) and update the URLs below.
 $ReleasesURL = "https://downloads.arcgis.com/dms/rest/download/secured/ArcGISPro_38_202506.exe?f=json&folder=software/arcgispro/EXEs/3.8"
 $UpdatesURL = "https://downloads.arcgis.com/dms/rest/download/secured/ArcGIS_Pro_381_203007.msp?f=json&folder=software/arcgispro/EXEs/3.8"
