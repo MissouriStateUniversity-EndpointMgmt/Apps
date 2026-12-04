@@ -1,6 +1,7 @@
 Write-Output 'File Version 1.05'
 
 $ReleasesURL = "https://downloads.arcgis.com/dms/rest/download/secured/ArcGISPro_38_202506.exe?f=json&folder=software/arcgispro/EXEs/3.8"
+$UpdatesURL = "https://downloads.arcgis.com/dms/rest/download/secured/ArcGIS_Pro_381_203007.msp?f=json&folder=software/arcgispro/EXEs/3.8"
 
 function RemoveApp {
     ## Uninstall Info
@@ -28,6 +29,19 @@ try {
         $ProgressPreference = 'SilentlyContinue'
         Invoke-WebRequest -Uri $DownloadURI -Out $FilePath -UseBasicParsing
 
+		if ($UpdatesURL)
+		{
+	        ## Update Information
+	        $UpdateURI = (Invoke-RestMethod -UseBasicParsing -Method GET -Uri $UpdatesURL).url
+	        Write-Output $UpdateURI
+	
+	        # Download new application file
+			$FilePath = "C:\Windows\Temp\ArcGISPro.msp"
+	        Write-Output $FilePath
+	        $ProgressPreference = 'SilentlyContinue'
+	        Invoke-WebRequest -Uri $UpdateURI -Out $FilePath -UseBasicParsing
+		}
+
         # Install 7Zip module
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force
@@ -39,7 +53,7 @@ try {
 
         ## Install Info
 		$InstallFile = "C:\Windows\Temp\ArcGISPro\ArcGISPro.msi"
-		$UpdateFile = Resolve-Path "C:\Windows\Temp\ArcGISPro\ArcGIS_Pro_*.msp"
+		$UpdateFile = "C:\Windows\Temp\ArcGISPro\ArcGISPro.msp"
 		If ($UpdateFile -ne $null)
 		{
         	$InstallArgs = "/i $InstallFile /qb ALLUSERS=1 ACCEPTEULA=YES SOFTWARE_CLASS=Professional AUTHORIZATION_TYPE=NAMED_USER LOCK_AUTH_SETTINGS=FALSE LICENSE_URL=""https://missouristate.maps.arcgis.com"" /update $UpdateFile"
