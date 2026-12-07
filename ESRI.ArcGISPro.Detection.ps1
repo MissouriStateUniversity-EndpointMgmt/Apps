@@ -1,5 +1,5 @@
 # Target Version Number
-$AppVersion      = [version]"3.8.0"
+$AppVersion      = [version]"3.8.1"
 $ProgramFilePath = "$Env:ProgramFiles\ArcGIS\Pro\bin\ArcGISPro.exe"
 
 $RawVersion = (Get-Item -Path $ProgramFilePath -ErrorAction SilentlyContinue).VersionInfo.FileVersion
