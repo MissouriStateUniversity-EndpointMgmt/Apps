@@ -1,36 +1,13 @@
-# Update Version Number
-$AppVersion = "3.8.0"
+# Target Version Number
+$AppVersion      = [version]"3.8.0"
+$ProgramFilePath = "$Env:ProgramFiles\ArcGIS\Pro\bin\ArcGISPro.exe"
 
-# ArcGIS Pro
-$ProgramFilePath = "ArcGIS\Pro\bin\ArcGISPro.exe"
+$RawVersion = (Get-Item -Path $ProgramFilePath -ErrorAction SilentlyContinue).VersionInfo.FileVersion
 
-if (Test-Path "$Env:ProgramFiles\$ProgramFilePath")
-{
-	# Get installed version number from file
-	$InstalledVersion = [String](Get-Item -Path "$Env:ProgramFiles\$ProgramFilePath" -ErrorAction SilentlyContinue).VersionInfo.FileVersion.Replace(',','.')
-    if ($InstalledVersion)
-    {
-        $InstalledVersion | ForEach-Object {
-            # Compare versions
-            $AppVer = [System.Version]$AppVersion
-            $InsVer = [System.Version]$InstalledVersion
-            if ($InsVer -ge $AppVer)
-            {
-                Write-Host "Installed"
-                exit 0
-            }
-            else
-            {
-                exit 1
-            }
-        }
-    }
-    else
-    {
-        exit 1
-    }
+if ($RawVersion -and ([version]$RawVersion.Replace(',', '.').Trim() -ge $AppVersion)) {
+    Write-Output "Installed"
+    exit 0
 }
-else
-{
+else {
     exit 1
 }
