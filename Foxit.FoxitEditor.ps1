@@ -1,4 +1,13 @@
-Write-Output 'File Version 1.07'
+# Relaunch in native 64-bit PowerShell if Intune runs this in 32-bit (SysWOW64) context
+if ($Env:PROCESSOR_ARCHITEW6432) {
+    $SysNativePS = "$Env:WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
+    if (Test-Path $SysNativePS) {
+        & $SysNativePS -ExecutionPolicy Bypass -NoProfile -File $MyInvocation.MyCommand.Path -Action $Action
+        exit $LASTEXITCODE
+    }
+}
+
+Write-Output 'File Version 1.10'
 
 # Version Targets (Verified against MSP metadata: 2026.2.2.39862)
 $BaseVersion = [version]"2026.2.0.39747"
@@ -41,9 +50,16 @@ try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
         # 1. Detect currently installed version
-        $ProgramFilePath  = "$Env:ProgramFiles\Foxit Software\Foxit PDF Editor\FoxitPDFEditor.exe"
-        $RawVersion       = (Get-Item -Path $ProgramFilePath -ErrorAction SilentlyContinue).VersionInfo.FileVersion
-        $InstalledVersion = if ($RawVersion) { [version]$RawVersion } else { $null }
+        $ProgramFilePath  = "C:\Program Files\Foxit Software\Foxit PDF Editor\FoxitPDFEditor.exe"
+        $InstalledVersion = $null
+
+        if (Test-Path -Path $ProgramFilePath) {
+            $RawVersion = (Get-Item -Path $ProgramFilePath -ErrorAction SilentlyContinue).VersionInfo.FileVersion
+            if ($RawVersion) {
+                $CleanVersion     = ($RawVersion -replace ',', '.' -replace '\s+', '').Trim()
+                $InstalledVersion = [version]$CleanVersion
+            }
+        }
         Write-Output "Detected Installed Version: $InstalledVersion"
 
         # Exit early if already up to date
