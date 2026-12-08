@@ -1,5 +1,5 @@
 # Target Version Number
-$AppVersion = [version]"2025.3.0"
+$AppVersion = [version]"2026.2.2"
 $AppName    = "Foxit PDF Editor*"
 
 $InstalledVersions = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*",
