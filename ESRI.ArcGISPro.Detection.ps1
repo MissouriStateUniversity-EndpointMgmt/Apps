@@ -1,13 +1,18 @@
-# Target Version Number
-$AppVersion      = [version]"3.8.1"
-$ProgramFilePath = "$Env:ProgramFiles\ArcGIS\Pro\bin\ArcGISPro.exe"
+$AppVersion = [version]"3.8.1"
 
-$RawVersion = (Get-Item -Path $ProgramFilePath -ErrorAction SilentlyContinue).VersionInfo.FileVersion
+# Use ProgramW6432 so it always checks C:\Program Files even if run in a 32-bit host
+$BaseProgramFiles = if ($Env:ProgramW6432) { $Env:ProgramW6432 } else { $Env:ProgramFiles }
+$ExePath = "$BaseProgramFiles\ArcGIS\Pro\bin\ArcGISPro.exe"
 
-if ($RawVersion -and ([version]$RawVersion.Replace(',', '.').Trim() -ge $AppVersion)) {
-    Write-Output "Installed"
-    exit 0
+if (Test-Path -Path $ExePath) {
+    $RawVersion = (Get-Item -Path $ExePath -ErrorAction SilentlyContinue).VersionInfo.FileVersion
+    if ($RawVersion) {
+        $CleanVersion = ($RawVersion -replace ',', '.' -replace '\s+', '').Trim()
+        if ([version]$CleanVersion -ge $AppVersion) {
+            Write-Output "Installed"
+            exit 0
+        }
+    }
 }
-else {
-    exit 1
-}
+
+exit 1
