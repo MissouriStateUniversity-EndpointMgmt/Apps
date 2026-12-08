@@ -1,3 +1,12 @@
+# Relaunch in native 64-bit PowerShell if Intune runs this in 32-bit (SysWOW64) context
+if ($Env:PROCESSOR_ARCHITEW6432) {
+    $SysNativePS = "$Env:WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
+    if (Test-Path $SysNativePS) {
+        & $SysNativePS -ExecutionPolicy Bypass -NoProfile -File $MyInvocation.MyCommand.Path -Action $Action
+        exit $LASTEXITCODE
+    }
+}
+
 Write-Output 'File Version 1.06'
 
 # Version Targets
@@ -14,6 +23,8 @@ function RemoveApp {
 	Get-Package -Name $UninstallName -ErrorAction SilentlyContinue | Uninstall-Package
 }
 
+$TempDir = "C:\Windows\Temp\ArcGISPro_Intune"
+
 try {
     if ($Action -ieq 'Install') {
         $ErrorActionPreference = 'Stop'
@@ -21,10 +32,17 @@ try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
         # 1. Detect currently installed version
-        $ProgramFilePath  = "$Env:ProgramFiles\ArcGIS\Pro\bin\ArcGISPro.exe"
-        $RawVersion       = (Get-Item -Path $ProgramFilePath -ErrorAction SilentlyContinue).VersionInfo.FileVersion
-        $InstalledVersion = if ($RawVersion) { [version]$RawVersion } else { $null }
-        Write-Output "Detected Installed Version: $InstalledVersion"
+        $ProgramFilePath  = "C:\Program Files\ArcGIS\Pro\bin\ArcGISPro.exe"
+        $InstalledVersion = $null
+
+        if (Test-Path -Path $ProgramFilePath) {
+            $RawVersion = (Get-Item -Path $ProgramFilePath -ErrorAction SilentlyContinue).VersionInfo.FileVersion
+            if ($RawVersion) {
+                $CleanVersion     = ($RawVersion -replace ',', '.' -replace '\s+', '').Trim()
+                $InstalledVersion = [version]$CleanVersion
+            }
+        }
+		Write-Output "Detected Installed Version: $InstalledVersion"
 
         # Exit early if already up to date
         if ($InstalledVersion -and ($InstalledVersion -ge $AppVersion)) {
@@ -32,8 +50,9 @@ try {
             exit 0
         }
 
-        # Temp paths
-        $TempDir     = "C:\Windows\Temp\ArcGISPro_Intune"
+        # Close running ArcGIS Pro instances to prevent locked files / 3010 reboot codes
+        Get-Process -Name "ArcGISPro" -ErrorAction SilentlyContinue | Stop-Process -Force
+
         $ExtractDir  = "$TempDir\Extracted"
         $ExeFile     = "$TempDir\ArcGISPro.exe"
         $UpdateFile  = $null
