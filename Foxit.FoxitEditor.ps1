@@ -9,7 +9,7 @@ if ($Env:PROCESSOR_ARCHITEW6432) {
 
 Write-Output 'File Version 1.10'
 
-# Version Targets (Verified against MSP metadata: 2026.2.2.39862)
+# Version Targets
 $BaseVersion = [version]"2026.2.0.39747"
 $AppVersion  = [version]"2026.2.2.39862"
 
@@ -18,7 +18,6 @@ $AppVersion  = [version]"2026.2.2.39862"
 # https://www.foxit.com/downloads/latest.html?product=Foxit-PDF-Editor-Suite-Pro-Teams&version=&platform=Windows&country=US&language=ML&package_type=zip
 $ReleasesURL = "https://cdn01.foxitsoftware.com/product/Editor/desktop/win/2026.2.2/FoxitPDFEditor202622_L10N_Setup_Website_x64.zip"
 $UpdatesURL  = "https://cdn01.foxitsoftware.com/product/Editor/desktop/win/2026.2.2/FoxitPDFEditor202622_L10N_Setup_x64.msp"
-
 function RemoveApp {
     $UninstallPaths = @(
         "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*",
