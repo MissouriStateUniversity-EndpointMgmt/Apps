@@ -7,8 +7,8 @@ $AppVersion  = [version]"2026.2.2.39862"
 # Get direct links from following:
 # https://www.foxit.com/downloads/latest.html?product=Foxit-PDF-Editor-Suite-Pro-Teams&version=&platform=Windows&country=US&language=ML&package_type=msp
 # https://www.foxit.com/downloads/latest.html?product=Foxit-PDF-Editor-Suite-Pro-Teams&version=&platform=Windows&country=US&language=ML&package_type=zip
-$ReleasesURL = "https://cdn77.foxitsoftware.com/product/Editor/desktop/win/2026.2.2/FoxitPDFEditor202622_L10N_Setup_Website_x64.zip"
-$UpdatesURL  = "https://cdn77.foxitsoftware.com/product/Editor/desktop/win/2026.2.2/FoxitPDFEditor202622_L10N_Setup_x64.msp"
+$ReleasesURL = "https://cdn01.foxitsoftware.com/product/Editor/desktop/win/2026.2.2/FoxitPDFEditor202622_L10N_Setup_Website_x64.zip"
+$UpdatesURL  = "https://cdn01.foxitsoftware.com/product/Editor/desktop/win/2026.2.2/FoxitPDFEditor202622_L10N_Setup_x64.msp"
 
 function RemoveApp {
     $UninstallPaths = @(
