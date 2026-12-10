@@ -91,6 +91,12 @@ try {
         Write-Output "Printer driver '$DriverName' already installed."
     }
 
+    # Warn (don't fail) if the printer's host name doesn't resolve. The device may be
+    # off campus or not yet on VPN, so the queue is still created.
+    if (-not (Resolve-DnsName -Name $cfg.Port -ErrorAction SilentlyContinue)) {
+        Write-Warning "Host '$($cfg.Port)' does not resolve in DNS. The queue will be created but may not print."
+    }
+
     # Create the TCP/IP port
     if (-not (Get-PrinterPort -Name $cfg.Port -ErrorAction SilentlyContinue)) {
         Write-Output "Adding port '$($cfg.Port)'"
